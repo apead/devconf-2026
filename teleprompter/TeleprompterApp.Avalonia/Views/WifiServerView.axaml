@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TeleprompterApp.Avalonia.ViewModels"
+             x:Class="TeleprompterApp.Avalonia.Views.WifiServerView"
+             x:DataType="vm:WifiServerViewModel"
+             Background="#111111">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Background="#1a1a1a" ColumnDefinitions="Auto,*">
+            <Button Grid.Column="0" Content="←" Command="{Binding GoBackCommand}"
+                    Background="Transparent" Foreground="White"
+                    FontSize="20" Width="48" Height="48" Margin="8"/>
+            <TextBlock Grid.Column="1" Text="📡  WiFi Companion" Foreground="White"
+                       FontSize="20" FontWeight="Bold" VerticalAlignment="Center"
+                       Margin="4,0,0,0"/>
+        </Grid>
+
+        <!-- Content -->
+        <StackPanel Grid.Row="1" Spacing="24" Margin="28,32"
+                    VerticalAlignment="Center">
+
+            <TextBlock Text="Open this URL on your PC/laptop browser:"
+                       Foreground="#aaaaaa" FontSize="15" TextAlignment="Center"/>
+
+            <Border Background="#1a1a1a" BorderBrush="#333333" BorderThickness="1"
+                    CornerRadius="12" Padding="20,16">
+                <TextBlock Text="{Binding ServerUrl}"
+                           Foreground="#4da3ff" FontSize="20" FontWeight="Bold"
+                           TextAlignment="Center" TextWrapping="Wrap"/>
+            </Border>
+
+            <Button Content="{Binding ToggleServerText}"
+                    Command="{Binding ToggleServerCommand}"
+                    Background="{Binding ToggleServerColor}"
+                    Foreground="White" FontSize="16" FontWeight="Bold"
+                    CornerRadius="10" Height="56"/>
+
+            <TextBlock Text="📶  Requires both devices on the same WiFi network.&#10;The server is LAN-only — no internet access needed."
+                       Foreground="#555555" FontSize="13" TextAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

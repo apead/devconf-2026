@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TeleprompterApp.Avalonia.ViewModels"
+             x:Class="TeleprompterApp.Avalonia.Views.ScriptEditorView"
+             x:DataType="vm:ScriptEditorViewModel"
+             Background="#111111">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Background="#1a1a1a" ColumnDefinitions="*,Auto,Auto" Margin="0">
+            <TextBlock Grid.Column="0" Text="🎬 Teleprompter" Foreground="White"
+                       FontSize="20" FontWeight="Bold" VerticalAlignment="Center"
+                       Margin="16,12"/>
+            <Button Grid.Column="1" Content="⚙" Command="{Binding OpenSettingsCommand}"
+                    Background="Transparent" Foreground="#aaaaaa" FontSize="22"
+                    Width="48" Height="48" Margin="0,0,4,0"/>
+            <Button Grid.Column="2" Content="📡" Command="{Binding OpenWifiCommand}"
+                    Background="Transparent" Foreground="#aaaaaa" FontSize="22"
+                    Width="48" Height="48" Margin="0,0,16,0"/>
+        </Grid>
+
+        <!-- Editor -->
+        <!-- UpdateSourceTrigger=PropertyChanged so every keystroke reaches the store -->
+        <TextBox Grid.Row="1"
+                 Text="{Binding ScriptText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 Background="#111111" Foreground="White" FontSize="16"
+                 PlaceholderText="Type or paste your script here, or import a file…"
+                 AcceptsReturn="True" TextWrapping="Wrap"
+                 Margin="12,8"/>
+
+        <!-- Action bar -->
+        <Grid Grid.Row="2" Background="#1a1a1a" ColumnDefinitions="*,*" Margin="0">
+            <Button Grid.Column="0" Content="📂  Import" Command="{Binding ImportFileCommand}"
+                    IsEnabled="{Binding IsNotImporting}"
+                    Background="#333333" Foreground="White" CornerRadius="8"
+                    Height="52" Margin="16,10,5,10"/>
+            <Button Grid.Column="1" Content="▶  Start" Command="{Binding StartTeleprompterCommand}"
+                    Background="#1a73e8" Foreground="White" FontWeight="Bold"
+                    CornerRadius="8" Height="52" Margin="5,10,16,10"/>
+        </Grid>
+    </Grid>
+</UserControl>

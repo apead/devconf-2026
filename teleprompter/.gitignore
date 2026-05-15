@@ -1,0 +1,63 @@
+# ── .NET / MAUI build output ────────────────────────────────────────
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.binlog
+*.tlog
+*.cache
+
+# ── NuGet ───────────────────────────────────────────────────────────
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ── MAUI / Android signing & native artefacts ───────────────────────
+*.keystore
+*.jks
+*.apk
+*.aab
+*.idsig
+*.so
+
+# ── IDE / tooling ──────────────────────────────────────────────────
+.vs/
+.vscode/
+*.swp
+*.swo
+.idea/
+*.iml
+
+# ── OS junk ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ── OpenSCAD output (keep .scad sources) ───────────────────────────
+cad/*.stl
+cad/*.3mf
+cad/*.gcode
+cad/*.csg
+cad/*.png
+
+# ── Misc ───────────────────────────────────────────────────────────
+*.log
+TestResults/
+coverage/
+*.coverage
+*.trx

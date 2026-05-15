@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avatar</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #000;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #avatar-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #start-screen {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 100;
+      transition: opacity 0.8s ease;
+    }
+    #start-screen.hidden { opacity: 0; pointer-events: none; }
+
+    .pulse-ring {
+      width: 80px;
+      height: 80px;
+      border: 2px solid rgba(0, 200, 255, 0.6);
+      border-radius: 50%;
+      animation: pulse 2s ease-out infinite;
+    }
+    @keyframes pulse {
+      0%   { transform: scale(0.9); opacity: 1; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .start-label {
+      margin-top: 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: rgba(0, 200, 255, 0.7);
+      text-transform: uppercase;
+    }
+
+    #status {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: rgba(0, 200, 255, 0.6);
+      z-index: 20;
+      letter-spacing: 0.1em;
+    }
+
+    #mic-dot {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(0, 200, 255, 0.3);
+      z-index: 20;
+      display: none;
+    }
+    #mic-dot.listening {
+      background: #00c8ff;
+      box-shadow: 0 0 12px #00c8ff, 0 0 24px rgba(0, 200, 255, 0.4);
+      animation: breathe 1.4s ease-in-out infinite;
+    }
+    #mic-dot.speaking {
+      background: rgba(0, 200, 255, 0.2);
+      animation: none;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50%       { transform: translateX(-50%) scale(1.6); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="start-screen" onclick="startSession()">
+    <div class="pulse-ring"></div>
+    <p class="start-label">Tap to activate</p>
+  </div>
+
+  <video id="avatar-video" autoplay playsinline></video>
+  <div id="status"></div>
+  <div id="mic-dot"></div>
+
+  <script src="https://aka.ms/csspeech/jsbrowserpackageraw"></script>
+  <script>
+    const SPEECH_KEY       = '<API KEY>';
+    const SPEECH_REGION    = '<REGION>';
+    const AOAI_ENDPOINT    = '<OPEN AI END POINT>';
+    const AOAI_KEY         = '<OPENAI ENDPOINT>';
+    const AOAI_MODEL       = '<DEPLOYMENT MODEL>';
+    const AVATAR_CHARACTER = 'lisa';
+    const AVATAR_STYLE     = 'casual-sitting';
+
+    const SpeechSDK = window.SpeechSDK;
+    let avatarSynthesizer, speechConfig;
+    let conversationHistory = [];
+    let isSpeaking = false;
+    let turn = 0;
+
+    const sleep    = ms => new Promise(r => setTimeout(r, ms));
+    const videoEl  = document.getElementById('avatar-video');
+    const micDot   = document.getElementById('mic-dot');
+    const startScr = document.getElementById('start-screen');
+    const statusEl = document.getElementById('status');
+
+    function setStatus(msg) { statusEl.textContent = msg; }
+
+    async function startSession() {
+      startScr.classList.add('hidden');
+      micDot.style.display = 'block';
+      setStatus('Connecting...');
+
+      speechConfig = SpeechSDK.SpeechConfig.fromSubscription(SPEECH_KEY, SPEECH_REGION);
+      speechConfig.speechRecognitionLanguage = 'en-US';
+      speechConfig.speechSynthesisVoiceName = 'en-GB-SoniaNeural';
+
+      const avatarConfig = new SpeechSDK.AvatarConfig(AVATAR_CHARACTER, AVATAR_STYLE);
+      avatarConfig.backgroundColor = '#000000FF';
+      avatarSynthesizer = new SpeechSDK.AvatarSynthesizer(speechConfig, avatarConfig);
+
+      const iceResp = await fetch(
+        `https://${SPEECH_REGION}.tts.speech.microsoft.com/cognitiveservices/avatar/relay/token/v1`,
+        { headers: { 'Ocp-Apim-Subscription-Key': SPEECH_KEY } }
+      );
+      const iceToken = await iceResp.json();
+
+      const peerConn = new RTCPeerConnection({
+        iceServers: [{ urls: iceToken.Urls, username: iceToken.Username, credential: iceToken.Password }]
+      });
+
+      peerConn.ontrack = (e) => {
+        if (e.track.kind === 'video') {
+          videoEl.srcObject = e.streams[0];
+          videoEl.play();
+        }
+      };
+
+      peerConn.addTransceiver('video', { direction: 'sendrecv' });
+      peerConn.addTransceiver('audio', { direction: 'sendrecv' });
+
+      await avatarSynthesizer.startAvatarAsync(peerConn);
+
+      setStatus('');
+      micDot.classList.add('listening');
+      listenLoop();
+    }
+
+    async function listenLoop() {
+      while (true) {
+        while (isSpeaking) await sleep(200);
+
+        micDot.classList.remove('speaking');
+        micDot.classList.add('listening');
+
+        try {
+          const text = await recognizeOnce();
+          if (text && !isSpeaking) {
+            await handleUserSpeech(text);
+          }
+        } catch (err) {
+          console.error('Loop error:', err);
+          await sleep(1000);
+        }
+      }
+    }
+
+    function recognizeOnce() {
+      return new Promise((resolve) => {
+        const audioConfig = SpeechSDK.AudioConfig.fromDefaultMicrophoneInput();
+        const recognizer  = new SpeechSDK.SpeechRecognizer(speechConfig, audioConfig);
+
+        recognizer.recognizeOnceAsync(
+          result => {
+            recognizer.close();
+            if (result.reason === SpeechSDK.ResultReason.RecognizedSpeech && result.text.trim()) {
+              resolve(result.text.trim());
+            } else {
+              resolve('');
+            }
+          },
+          err => {
+            recognizer.close();
+            console.error('[RECOGNIZER] error:', err);
+            resolve('');
+          }
+        );
+      });
+    }
+
+    async function handleUserSpeech(userText) {
+      turn++;
+      isSpeaking = true;
+      micDot.classList.remove('listening');
+      micDot.classList.add('speaking');
+
+      conversationHistory.push({ role: 'user', content: userText });
+      if (conversationHistory.length > 20) conversationHistory = conversationHistory.slice(-20);
+
+      try {
+        const aiText = await callAI(conversationHistory);
+        conversationHistory.push({ role: 'assistant', content: aiText });
+        await speakWithAvatar(aiText);
+      } catch (err) {
+        console.error(`[TURN ${turn}] Error:`, err);
+      } finally {
+        isSpeaking = false;
+      }
+    }
+
+    async function callAI(messages) {
+      const res = await fetch(
+        `${AOAI_ENDPOINT}/openai/deployments/${AOAI_MODEL}/chat/completions?api-version=2024-02-15-preview`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'api-key': AOAI_KEY },
+          body: JSON.stringify({
+            messages: [
+              { role: 'system', content: 'You are a developer conference evangelist. Keep responses concise and conversational.Dev Conference is a community-driven, professional software developer focused, one-day conference hosted annually. Dev Conference provides professional software developers with a buffet of tools, practices and principles applicable to tackling current and future challenges in the South African software development environment. Its an event where attendees can learn, network and be inspired regardless of their specific technology stack and programming language of choice. dont include emojis' },
+              ...messages
+            ],
+            max_tokens: 300,
+            temperature: 0.7
+          })
+        }
+      );
+      const data = await res.json();
+      return data.choices[0].message.content;
+    }
+
+    function speakWithAvatar(text) {
+      return new Promise((resolve) => {
+        const words = text.trim().split(/\s+/).length;
+        const estimatedMs = Math.max(4000, (words / 150) * 60000 + 3000);
+
+        let done = false;
+        const finish = (source) => {
+          if (!done) {
+            done = true;
+            clearTimeout(timer);
+            console.log(`[SPEAK] done via ${source}`);
+            resolve();
+          }
+        };
+
+        const timer = setTimeout(() => finish('timeout'), estimatedMs);
+
+        try {
+          avatarSynthesizer.speakTextAsync(
+            text,
+            result => finish('callback-' + result.reason),
+            err   => { console.error('[SPEAK] err:', err); finish('error'); }
+          );
+        } catch (e) {
+          console.error('[SPEAK] sync throw:', e);
+          finish('sync-catch');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

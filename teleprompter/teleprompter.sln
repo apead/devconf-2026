@@ -1,0 +1,51 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeleprompterApp", "TeleprompterApp\TeleprompterApp.csproj", "{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeleprompterApp.Avalonia", "TeleprompterApp.Avalonia\TeleprompterApp.Avalonia.csproj", "{EFC75286-5830-40BA-B113-D28AFA94A474}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}.Debug|x64.Build.0 = Debug|Any CPU
+		{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}.Debug|x86.Build.0 = Debug|Any CPU
+		{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}.Release|x64.ActiveCfg = Release|Any CPU
+		{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}.Release|x64.Build.0 = Release|Any CPU
+		{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}.Release|x86.ActiveCfg = Release|Any CPU
+		{C935E300-AB9D-B9CC-C790-3EFF64CC44AD}.Release|x86.Build.0 = Release|Any CPU
+		{EFC75286-5830-40BA-B113-D28AFA94A474}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EFC75286-5830-40BA-B113-D28AFA94A474}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EFC75286-5830-40BA-B113-D28AFA94A474}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{EFC75286-5830-40BA-B113-D28AFA94A474}.Debug|x64.Build.0 = Debug|Any CPU
+		{EFC75286-5830-40BA-B113-D28AFA94A474}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{EFC75286-5830-40BA-B113-D28AFA94A474}.Debug|x86.Build.0 = Debug|Any CPU
+		{EFC75286-5830-40BA-B113-D28AFA94A474}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EFC75286-5830-40BA-B113-D28AFA94A474}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EFC75286-5830-40BA-B113-D28AFA94A474}.Release|x64.ActiveCfg = Release|Any CPU
+		{EFC75286-5830-40BA-B113-D28AFA94A474}.Release|x64.Build.0 = Release|Any CPU
+		{EFC75286-5830-40BA-B113-D28AFA94A474}.Release|x86.ActiveCfg = Release|Any CPU
+		{EFC75286-5830-40BA-B113-D28AFA94A474}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0796879D-77B3-40EC-A996-CB278160F27B}
+	EndGlobalSection
+EndGlobal

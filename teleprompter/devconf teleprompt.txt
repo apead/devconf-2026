@@ -1,0 +1,52 @@
+Welcome to DevConf 2026.
+I want to show you something.
+Right now — you are reading these words from a reflection.
+Not from the screen itself. From a pane of glass.
+Tilted at exactly forty-five degrees. Bouncing these letters toward your eyes. While remaining completely transparent to whatever is behind it.
+And behind it — is a camera.
+Pointed directly at your face.
+Right now.
+
+This is a teleprompter.
+A screen faces the glass at an angle. You see the reflection of the text — floating in front of you, at eye level.
+The camera sits behind the glass, looking straight through it.
+Because the glass is a beamsplitter. It reflects the screen toward you. And it transmits everything else — including you — straight through to the lens.
+So the camera sees your face. Clean. No screen in shot. No reflection. Just you, looking directly into the lens.
+And the audience sees someone making perfect eye contact with them the whole time.
+That is the trick. That is the whole trick.
+
+It was invented in eighteen sixty-two.
+John Henry Pepper was a showman. A chemist. An engineer. A Victorian stage magician.
+He stood at the Crystal Palace in London and showed an audience something that made them gasp.
+A ghost appeared beside a live actor. It walked through walls. It vanished into thin air.
+The audience had no idea they were watching a reflection.
+
+Here's the physics.
+You take a pane of glass. You angle it at forty-five degrees.
+The glass is a beamsplitter.
+Partially reflective. Partially transparent.
+It bounces roughly half the light from the screen toward your eyes — that's the text you're reading.
+And it transmits the other half — that's the light from your face, passing through the glass to the camera behind it.
+The camera never sees the screen. The reader never sees the camera.
+Both are hidden in plain sight.
+The brain fuses what it sees into something that feels completely natural.
+A presenter reading directly to camera. No notes. No glancing down.
+Pure presence.
+All from a piece of glass at the right angle.
+
+The same physics drives the heads-up display in your car.
+It drove the Time Traveler arcade machine at Wonderland in N1 City, Cape Town — where a cowboy floated in mid-air and a kid decided he had to build one.
+And it is driving this demonstration. Right now.
+The words you are reading are not really there.
+The camera behind this glass is recording your face right now.
+And neither of those things looks out of place.
+That is Pepper's Ghost.
+
+It never gets old.
+Because physics doesn't get old.
+Because seeing something your brain knows is impossible — and feeling the wonder anyway —
+that is what magic is.
+So. DevConf 2026.
+Build the thing. Bend the light. Make the magic real.
+The simplest holograms are just glass at the right angle.
+Thank you.

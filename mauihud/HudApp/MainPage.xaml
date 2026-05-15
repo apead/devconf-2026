@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HudApp.MainPage"
+             BackgroundColor="Black"
+             Shell.NavBarIsVisible="False">
+
+    <Grid x:Name="MirrorRoot"
+          BackgroundColor="Black"
+          ScaleX="-1">
+        <GraphicsView x:Name="HudCanvas"
+                      HorizontalOptions="Fill"
+                      VerticalOptions="Fill"
+                      BackgroundColor="Black" />
+
+        <Grid x:Name="PermissionOverlay"
+              BackgroundColor="#000000"
+              IsVisible="False"
+              ScaleX="-1">
+            <VerticalStackLayout VerticalOptions="Center"
+                                 HorizontalOptions="Center"
+                                 Spacing="16"
+                                 Padding="40">
+                <Label Text="HUD Setup"
+                       TextColor="White"
+                       FontSize="32"
+                       HorizontalOptions="Center" />
+                <Label Text="To show navigation, grant Notification Access for Google Maps / Waze."
+                       TextColor="#888888"
+                       FontSize="18"
+                       HorizontalTextAlignment="Center" />
+                <Button x:Name="GrantNotifBtn"
+                        Text="Open Notification Access Settings"
+                        Clicked="OnGrantNotifClicked"
+                        BackgroundColor="#00FFFF"
+                        TextColor="Black" />
+                <Button x:Name="CloseOverlayBtn"
+                        Text="Skip"
+                        Clicked="OnCloseOverlayClicked"
+                        BackgroundColor="#222222"
+                        TextColor="White" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

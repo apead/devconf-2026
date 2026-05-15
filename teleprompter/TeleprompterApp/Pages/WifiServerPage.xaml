@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TeleprompterApp.Pages.WifiServerPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#111111">
+
+    <Grid RowSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ── Header ──────────────────────────────────────────────────── -->
+        <Grid Grid.Row="0"
+              BackgroundColor="#1a1a1a"
+              Padding="8,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0"
+                    Text="←"
+                    Command="{Binding GoBackCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    FontSize="20"
+                    WidthRequest="48"
+                    HeightRequest="48"/>
+            <Label Grid.Column="1"
+                   Text="📡  WiFi Companion"
+                   TextColor="White"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center"
+                   Margin="4,0,0,0"/>
+        </Grid>
+
+        <!-- ── Content ─────────────────────────────────────────────────── -->
+        <VerticalStackLayout Grid.Row="1"
+                             Spacing="24"
+                             Padding="28,32"
+                             VerticalOptions="Center">
+
+            <Label Text="Open this URL on your PC/laptop browser:"
+                   TextColor="#aaaaaa"
+                   FontSize="15"
+                   HorizontalTextAlignment="Center"/>
+
+            <Border BackgroundColor="#1a1a1a"
+                    Stroke="#333333"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20,16">
+                <Label Text="{Binding ServerUrl}"
+                       TextColor="#4da3ff"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"
+                       LineBreakMode="CharacterWrap"/>
+            </Border>
+
+            <Button Text="{Binding ToggleServerText}"
+                    Command="{Binding ToggleServerCommand}"
+                    BackgroundColor="{Binding ToggleServerColor}"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="56"/>
+
+            <Label Text="📶  Requires both devices on the same WiFi network.&#10;The server is LAN-only — no internet access needed."
+                   TextColor="#555555"
+                   FontSize="13"
+                   HorizontalTextAlignment="Center"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

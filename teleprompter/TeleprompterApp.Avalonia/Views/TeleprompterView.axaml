@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TeleprompterApp.Avalonia.Views.TeleprompterView"
+             x:CompileBindings="False"
+             Background="Black">
+
+    <Grid x:Name="rootGrid"
+          Focusable="True"
+          PointerPressed="OnRootPointerPressed"
+          KeyDown="OnRootKeyDown"
+          RenderTransformOrigin="0.5,0.5"
+          ClipToBounds="False">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Scrollable script text -->
+        <Border Grid.Row="0" Background="Black">
+            <ScrollViewer x:Name="scrollView"
+                          VerticalScrollBarVisibility="Hidden"
+                          HorizontalScrollBarVisibility="Disabled">
+                <TextBlock x:Name="scriptTextBlock"
+                           Text="{Binding ScriptText}"
+                           FontSize="{Binding FontSize}"
+                           TextWrapping="Wrap"
+                           Margin="40" />
+            </ScrollViewer>
+        </Border>
+
+        <!-- Overlay controls -->
+        <Border Grid.Row="1"
+                IsVisible="{Binding IsOverlayVisible}"
+                Background="#CC000000"
+                Padding="24,14,24,36">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Button Grid.Row="0" Content="{Binding PlayPauseText}"
+                        Command="{Binding ToggleScrollingCommand}"
+                        Background="#1a73e8" Foreground="White"
+                        FontSize="18" FontWeight="Bold"
+                        CornerRadius="10" Height="54"
+                        Margin="0,0,0,10"/>
+
+                <Grid Grid.Row="1" ColumnDefinitions="58,*,52" Margin="0,0,0,8">
+                    <TextBlock Grid.Column="0" Text="Speed" Foreground="White"
+                               FontSize="14" VerticalAlignment="Center"/>
+                    <Slider Grid.Column="1" Minimum="20" Maximum="300"
+                            Value="{Binding ScrollSpeed}"/>
+                    <TextBlock Grid.Column="2" Text="{Binding ScrollSpeed, StringFormat='{}{0:F0}'}"
+                               Foreground="#cccccc" FontSize="14"
+                               VerticalAlignment="Center" TextAlignment="End"/>
+                </Grid>
+
+                <Button Grid.Row="2" Content="← Back to Editor"
+                        Command="{Binding GoBackCommand}"
+                        Background="Transparent" Foreground="#888888"
+                        FontSize="14" Height="40"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

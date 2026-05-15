@@ -1,0 +1,18 @@
+#!/bin/bash
+# Session wrapper for pyramid-compositor Wayland session.
+# Launched by lightdm (or any display manager) as the user's Wayland session.
+# Sets the RPi5-specific env vars that wlroots needs before execing the compositor.
+
+# Raspberry Pi 5: wlroots must use the V3D render node for GBM allocation,
+# not card1 (vc4 KMS device) which has no render capability.
+export WLR_RENDER_DRM_DEVICE=/dev/dri/renderD128
+
+# Ensure the runtime dir is set (display managers usually do this via PAM,
+# but be defensive in case we're started from a plain getty service).
+if [ -z "$XDG_RUNTIME_DIR" ]; then
+    export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+    mkdir -p "$XDG_RUNTIME_DIR"
+    chmod 0700 "$XDG_RUNTIME_DIR"
+fi
+
+exec /usr/local/bin/pyramid-compositor "$@"

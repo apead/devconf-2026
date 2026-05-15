@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TeleprompterApp.Avalonia.ViewModels"
+             x:Class="TeleprompterApp.Avalonia.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel"
+             Background="#111111">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Background="#1a1a1a" ColumnDefinitions="Auto,*">
+            <Button Grid.Column="0" Content="←" Command="{Binding GoBackCommand}"
+                    Background="Transparent" Foreground="White"
+                    FontSize="20" Width="48" Height="48" Margin="8"/>
+            <TextBlock Grid.Column="1" Text="⚙  Settings" Foreground="White"
+                       FontSize="20" FontWeight="Bold" VerticalAlignment="Center"
+                       Margin="4,0,0,0"/>
+        </Grid>
+
+        <!-- Settings body -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="28" Margin="24,24">
+
+                <!-- Scroll Speed -->
+                <StackPanel Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="Scroll Speed" Foreground="White" FontSize="16"/>
+                        <TextBlock Grid.Column="1" Text="{Binding ScrollSpeed, StringFormat='{}{0:F0} px/s'}"
+                                   Foreground="#888888" FontSize="16"/>
+                    </Grid>
+                    <Slider Minimum="20" Maximum="300" Value="{Binding ScrollSpeed}"/>
+                    <TextBlock Text="Use Page Up / Down keys to adjust speed during scrolling."
+                               Foreground="#555555" FontSize="12"/>
+                </StackPanel>
+
+                <!-- Font Size -->
+                <StackPanel Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="Font Size" Foreground="White" FontSize="16"/>
+                        <TextBlock Grid.Column="1" Text="{Binding FontSize, StringFormat='{}{0:F0} pt'}"
+                                   Foreground="#888888" FontSize="16"/>
+                    </Grid>
+                    <Slider Minimum="24" Maximum="120" Value="{Binding FontSize}"/>
+                </StackPanel>
+
+                <!-- Text Colour -->
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Text Colour" Foreground="White" FontSize="16"/>
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0" Content="White"
+                                Command="{Binding SetColorCommand}"
+                                CommandParameter="White"
+                                Background="{Binding WhiteButtonBrush}"
+                                Foreground="Black" CornerRadius="8" Height="48"/>
+                        <Button Grid.Column="1" Content="Yellow"
+                                Command="{Binding SetColorCommand}"
+                                CommandParameter="Yellow"
+                                Background="{Binding YellowButtonBrush}"
+                                Foreground="Black" CornerRadius="8" Height="48"/>
+                        <Button Grid.Column="2" Content="Lime"
+                                Command="{Binding SetColorCommand}"
+                                CommandParameter="Lime"
+                                Background="{Binding LimeButtonBrush}"
+                                Foreground="Black" CornerRadius="8" Height="48"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Live preview -->
+                <Border Background="Black" BorderBrush="#333333" BorderThickness="1"
+                        CornerRadius="10" Padding="16">
+                    <TextBlock Text="Preview — this is how your script will look"
+                               Foreground="{Binding TextBrush}"
+                               FontSize="{Binding FontSize}"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"/>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

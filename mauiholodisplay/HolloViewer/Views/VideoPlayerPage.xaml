@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:HolloViewer.ViewModels"
+             x:Class="HolloViewer.Views.VideoPlayerPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="Black">
+
+    <Grid>
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Tapped="OnGridTapped" />
+        </Grid.GestureRecognizers>
+        <toolkit:MediaElement
+            x:Name="MediaPlayer"
+            Source="{Binding VideoSource}"
+            ShouldLoopPlayback="True"
+            ShouldAutoPlay="True"
+            ShouldShowPlaybackControls="False"
+            Aspect="AspectFit"
+            InputTransparent="True"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+
+        <Grid IsVisible="{Binding ShowPlaceholder}"
+              VerticalOptions="Center"
+              HorizontalOptions="Center">
+            <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                <Label Text="No video loaded"
+                       TextColor="#AAAAAA"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+                <Label Text="Tap the … menu button to select a video"
+                       TextColor="#888888"
+                       FontSize="16"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <Button Text="☰"
+                IsVisible="{Binding ShowPlaceholder}"
+                Command="{Binding ToggleMenuCommand}"
+                BackgroundColor="DodgerBlue"
+                TextColor="White"
+                FontSize="20"
+                FontAttributes="Bold"
+                WidthRequest="56"
+                HeightRequest="56"
+                CornerRadius="28"
+                VerticalOptions="Start"
+                HorizontalOptions="End"
+                Margin="16" />
+
+        <Grid IsVisible="{Binding IsMenuVisible}"
+              VerticalOptions="End"
+              HorizontalOptions="Fill"
+              BackgroundColor="#CC000000"
+              Padding="24,16">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Select Video"
+                       TextColor="White"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+
+                <Button Text="Browse for MP4…"
+                        Command="{Binding PickVideoCommand}"
+                        BackgroundColor="#0078D4"
+                        TextColor="White"
+                        HorizontalOptions="Fill" />
+
+                <Button Text="Close"
+                        Command="{Binding ToggleMenuCommand}"
+                        BackgroundColor="#555555"
+                        TextColor="White"
+                        HorizontalOptions="Fill" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TeleprompterApp.Pages.ScriptEditorPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#111111">
+
+    <Grid RowSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- header bar -->
+            <RowDefinition Height="*"/>      <!-- editor -->
+            <RowDefinition Height="Auto"/>   <!-- action bar -->
+        </Grid.RowDefinitions>
+
+        <!-- ── Header ──────────────────────────────────────────────────── -->
+        <Grid Grid.Row="0"
+              BackgroundColor="#1a1a1a"
+              Padding="16,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Grid.Column="0"
+                   Text="🎬 Teleprompter"
+                   TextColor="White"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center"/>
+
+            <Button Grid.Column="1"
+                    Text="⚙"
+                    Command="{Binding OpenSettingsCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="#aaaaaa"
+                    FontSize="22"
+                    WidthRequest="48"
+                    HeightRequest="48"/>
+
+            <Button Grid.Column="2"
+                    Text="📡"
+                    Command="{Binding OpenWifiCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="#aaaaaa"
+                    FontSize="22"
+                    WidthRequest="48"
+                    HeightRequest="48"/>
+        </Grid>
+
+        <!-- ── Script editor ───────────────────────────────────────────── -->
+        <Editor Grid.Row="1"
+                Text="{Binding ScriptText}"
+                BackgroundColor="#111111"
+                TextColor="White"
+                FontSize="16"
+                Placeholder="Type or paste your script here, or import a file…"
+                PlaceholderColor="#555555"
+                AutoSize="TextChanges"
+                Keyboard="Text"/>
+
+        <!-- ── Action bar ──────────────────────────────────────────────── -->
+        <Grid Grid.Row="2"
+              BackgroundColor="#1a1a1a"
+              Padding="16,10"
+              ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Text="📂  Import"
+                    Command="{Binding ImportFileCommand}"
+                    IsEnabled="{Binding IsNotImporting}"
+                    BackgroundColor="#333333"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HeightRequest="52"/>
+
+            <Button Grid.Column="1"
+                    Text="▶  Start"
+                    Command="{Binding StartTeleprompterCommand}"
+                    BackgroundColor="#1a73e8"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="52"/>
+        </Grid>
+    </Grid>
+</ContentPage>

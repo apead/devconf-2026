@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    TeleprompterPage — the fullscreen reading view.
+
+    THE SINGLE OPTICAL FIX:  ScaleX="-1" on the inner Grid mirrors the text
+    horizontally so that after reflection in the 45° beam-splitter glass it
+    reads left-to-right for the presenter.  Everything else is standard MAUI.
+
+    Controls overlay (play/pause, speed slider, back button) is rendered
+    OUTSIDE the mirrored container so they display normally for the operator.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TeleprompterApp.Pages.TeleprompterPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="Black">
+
+    <!-- Root grid captures taps to toggle the overlay -->
+    <Grid BackgroundColor="Black">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding ShowOverlayCommand}" />
+        </Grid.GestureRecognizers>
+
+        <!-- ═══ MIRRORED TEXT CONTAINER ═══════════════════════════════════
+             ScaleX="-1" is the ONLY change needed for Pepper's Ghost.
+             The ScrollView is InputTransparent so taps fall through to the
+             root Grid tap gesture. -->
+        <Grid ScaleX="-1">
+            <ScrollView x:Name="scrollView"
+                        VerticalScrollBarVisibility="Never"
+                        HorizontalScrollBarVisibility="Never"
+                        InputTransparent="True">
+                <Label Text="{Binding ScriptText}"
+                       TextColor="{Binding TextColor}"
+                       FontSize="{Binding FontSize}"
+                       LineBreakMode="WordWrap"
+                       Padding="28,48,28,240"
+                       VerticalOptions="Start" />
+            </ScrollView>
+        </Grid>
+
+        <!-- ═══ OVERLAY CONTROLS (NOT mirrored) ══════════════════════════
+             Semi-transparent panel at the bottom.  Visible on tap,
+             auto-hides after 3 seconds. -->
+        <Grid IsVisible="{Binding IsOverlayVisible}"
+              VerticalOptions="End"
+              BackgroundColor="#CC000000"
+              Padding="24,14,24,36">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Play / Pause -->
+            <Button Grid.Row="0"
+                    Text="{Binding PlayPauseText}"
+                    Command="{Binding ToggleScrollingCommand}"
+                    BackgroundColor="#1a73e8"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="54"
+                    Margin="0,0,0,10"/>
+
+            <!-- Speed control row -->
+            <Grid Grid.Row="1" ColumnSpacing="10" Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="58"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="52"/>
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0"
+                       Text="Speed"
+                       TextColor="White"
+                       FontSize="14"
+                       VerticalOptions="Center"/>
+                <Slider Grid.Column="1"
+                        Minimum="20" Maximum="300"
+                        Value="{Binding ScrollSpeed}"
+                        ThumbColor="#1a73e8"
+                        MinimumTrackColor="#1a73e8"
+                        MaximumTrackColor="#444444"/>
+                <Label Grid.Column="2"
+                       Text="{Binding ScrollSpeed, StringFormat='{0:F0}'}"
+                       TextColor="#cccccc"
+                       FontSize="14"
+                       VerticalOptions="Center"
+                       HorizontalTextAlignment="End"/>
+            </Grid>
+
+            <!-- Back to editor -->
+            <Button Grid.Row="2"
+                    Text="← Back to Editor"
+                    Command="{Binding GoBackCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="#888888"
+                    FontSize="14"
+                    HeightRequest="40"/>
+        </Grid>
+    </Grid>
+</ContentPage>

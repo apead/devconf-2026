@@ -1,0 +1,97 @@
+# Build outputs
+bin/
+obj/
+out/
+publish/
+dist/
+build/
+
+# .NET
+*.dll
+*.exe
+*.pdb
+*.cache
+*.ilk
+*.lib
+*.exp
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+*.pubxml
+*.publishsettings
+
+# MAUI / Android
+*.apk
+*.aab
+*.keystore
+*.jks
+local.properties
+
+# C / wlroots
+*.o
+*.a
+*.so
+*.dylib
+*.lo
+*.la
+.deps/
+.libs/
+Makefile.in
+Makefile
+aclocal.m4
+configure
+config.h
+config.h.in
+config.log
+config.status
+stamp-h1
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Node / web
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# 3D print / CAD
+*.gcode
+*.3mf.bak
+*.stl.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# IDE / editors
+.idea/
+*.iml
+*.sublime-workspace
+*.sublime-project
+coverage/
